@@ -3,6 +3,10 @@ import { Link, useNavigate } from "react-router-dom"
 import DoctorCard from "../components/CardMedico"
 import { especialidadesAPI, medicosAPI } from "../services/api"
 import AppIcon from "../components/ui/AppIcon"
+<<<<<<< HEAD
+=======
+import { SERVICOS_CLINICOS_CENTRO } from "../data/servicosCentro"
+>>>>>>> 8c48ac4 (melhorias no front e back)
 
 function Home() {
   const [pesquisa, setPesquisa] = useState("")
@@ -87,8 +91,13 @@ function Home() {
           </div>
 
           <div className="relative mx-auto w-full max-w-xl lg:max-w-none">
+<<<<<<< HEAD
             <div className="absolute -inset-3 rounded-[2rem] bg-primaria/10 blur-sm" />
             <div className="relative overflow-hidden rounded-[1.75rem] border border-primaria/10 bg-gradient-to-br from-primaria/10 via-white to-secundaria/10 p-5 sm:p-7">
+=======
+            <div className="absolute -inset-3 rounded-4xl bg-primaria/10 blur-sm" />
+            <div className="relative overflow-hidden rounded-[1.75rem] border border-primaria/10 bg-linear-to-br from-primaria/10 via-white to-secundaria/10 p-5 sm:p-7">
+>>>>>>> 8c48ac4 (melhorias no front e back)
               <div className="flex items-start justify-between gap-4">
                 <div>
                   <p className="text-sm font-semibold uppercase tracking-[0.16em] text-primaria">Saúde mais organizada</p>
@@ -150,6 +159,86 @@ function Home() {
         </div>
       </section>
 
+<<<<<<< HEAD
+=======
+      <section className="border-y border-borda bg-white">
+        <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-20 lg:px-10">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div className="max-w-2xl">
+              <p className="text-sm font-bold uppercase tracking-[0.16em] text-primaria">Serviços do Centro</p>
+              <h2 className="mt-3 text-3xl font-bold tracking-tight text-texto sm:text-4xl">Atendimento 24 horas e cuidados integrados</h2>
+              <p className="mt-4 leading-7 text-texto-secundario">
+                Além das marcações online, o Centro Médico Wenji Maka garante assistência permanente, consultas externas e apoio diagnóstico.
+              </p>
+            </div>
+            <Link to="/sobre#servicos-centro" className="inline-flex items-center gap-2 font-semibold text-primaria hover:text-primaria-hover">
+              Ver todos os serviços <AppIcon name="arrow-right" size={18} />
+            </Link>
+          </div>
+
+          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {SERVICOS_CLINICOS_CENTRO.map((servico) => (
+              <article key={servico.id} className="flex flex-col rounded-2xl border border-borda bg-fundo p-6">
+                <div className="flex items-start justify-between gap-3">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primaria/10 text-primaria">
+                    <AppIcon name={servico.icon} size={22} />
+                  </span>
+                  <span
+                    className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold ${
+                      servico.urgencia24h
+                        ? "bg-primaria/10 text-primaria"
+                        : "border border-borda bg-white text-texto-secundario"
+                    }`}
+                  >
+                    {servico.regime}
+                  </span>
+                </div>
+
+                <h3 className="mt-4 text-lg font-bold text-texto">{servico.titulo}</h3>
+                <p className="mt-2 flex-1 text-sm leading-6 text-texto-secundario">{servico.descricao}</p>
+
+                {servico.itens.length > 0 && (
+                  <div className="mt-4 flex flex-wrap gap-1.5 border-t border-borda pt-4">
+                    {servico.itens.slice(0, 4).map((item) => (
+                      <span
+                        key={item}
+                        className="rounded-lg border border-borda bg-white px-2.5 py-1 text-xs font-medium text-texto-secundario"
+                      >
+                        {item}
+                      </span>
+                    ))}
+                    {servico.itens.length > 4 && (
+                      <span className="rounded-lg bg-primaria/10 px-2.5 py-1 text-xs font-semibold text-primaria">
+                        +{servico.itens.length - 4} áreas
+                      </span>
+                    )}
+                  </div>
+                )}
+              </article>
+            ))}
+
+            <article className="flex flex-col justify-between rounded-2xl bg-primaria p-6 text-white">
+              <div>
+                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/15">
+                  <AppIcon name="clinic" size={22} />
+                </span>
+                <h3 className="mt-4 text-lg font-bold">Estrutura completa de apoio</h3>
+                <p className="mt-2 text-sm leading-6 text-white/80">
+                  Conte ainda com Serviços Administrativos dedicados — Secretaria, Recursos Humanos e Segurança — para um atendimento organizado e seguro.
+                </p>
+              </div>
+              <Link
+                to="/sobre#servicos-centro"
+                className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-white hover:underline"
+              >
+                Conhecer detalhes do Centro <AppIcon name="arrow-right" size={16} />
+              </Link>
+            </article>
+          </div>
+        </div>
+      </section>
+
+>>>>>>> 8c48ac4 (melhorias no front e back)
       <section className="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-20 lg:px-10">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-2xl"><p className="text-sm font-bold uppercase tracking-[0.16em] text-primaria">Especialidades</p><h2 className="mt-3 text-3xl font-bold tracking-tight text-texto sm:text-4xl">Encontre cuidados adequados às suas necessidades</h2><p className="mt-4 leading-7 text-texto-secundario">Explore as áreas disponíveis e descubra os profissionais associados a cada uma.</p></div>
