@@ -6,7 +6,12 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "start": "node server.js",
+<<<<<<< HEAD
     "dev": "nodemon server.js"
+=======
+    "dev": "nodemon server.js",
+    "seed:especialidades": "node scripts/seedEspecialidades.js"
+>>>>>>> 8c48ac4 (melhorias no front e back)
   },
   "keywords": [],
   "author": "",
